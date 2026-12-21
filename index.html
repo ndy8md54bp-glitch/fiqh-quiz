@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة الإمام الجواد (عليه السلام) — إدارة حسينية ثأر الله</title>
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --card: #FFFDF9;
+      --ink: #1F2421;
+      --muted: #5C6660;
+      --gold: #C5A059;
+      --gold-soft: rgba(197, 160, 89, 0.16);
+      --border: #E5DEC9;
+      --accent: #1E6B5A;
+      --ok: #1B7A4E;
+      --bad: #A63A3A;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 14px 48px;
+      background: radial-gradient(circle at top, #FBF9F4 0%, var(--bg) 70%);
+      color: var(--ink);
+      font-family: "Tajawal", "Noto Naskh Arabic", system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 14px 36px rgba(31, 36, 33, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .logo-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .logo-float {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      padding: 10px;
+      background: #FFFDF9;
+      border: 2px solid rgba(197, 160, 89, 0.55);
+      box-shadow:
+        0 14px 28px rgba(197, 160, 89, 0.24),
+        0 0 0 8px var(--gold-soft);
+      display: grid;
+      place-items: center;
+      animation: floatGold 4.2s ease-in-out infinite;
+    }
+
+    .logo-float img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    @keyframes floatGold {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    h1 {
+      margin: 14px 0 6px;
+      font-size: 1.55rem;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .terms-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+
+    .terms-box ul {
+      margin: 8px 0 0;
+      padding-right: 20px;
+    }
+
+    .agree-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 18px;
+    }
+
+    .agree-row input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label.lbl {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #FFFDF9;
+      color: var(--ink);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      background: #FFFDF9;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: 1.03rem;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      background: var(--bg);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .opt:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .opt input {
+      accent-color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+    }
+
+    .review-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FFFDF9;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      font-size: 0.94rem;
+    }
+
+    .ok { color: var(--ok); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- شاشة الترحيب والشروط -->
+    <section id="welcomeScreen" class="card">
+      <div class="logo-stage">
+        <div class="logo-float">
+          <img src="logo.png" alt="شعار إدارة حسينية ثأر الله" />
+        </div>
+        <h1>مسابقة الإمام الجواد (عليه السلام)</h1>
+        <p class="subtitle">إدارة حسينية ثأر الله — مسابقة فقهية وتاريخية إلكترونية</p>
+      </div>
+
+      <div class="terms-box">
+        <strong>الشروط والأحكام:</strong>
+        <ul>
+          <li>أجب عن جميع الأسئلة بدقة قبل إرسال النموذج.</li>
+          <li>تُحتسب الدرجة تلقائياً فور إنهاء الاختبار.</li>
+          <li>يُرجى إدخال الاسم الكامل للمشارك بشكل صحيح.</li>
+        </ul>
+      </div>
+
+      <label class="agree-row">
+        <input type="checkbox" id="agreeCheckbox" />
+        <span>أوافق على الشروط والأحكام وأرغب ببدء المسابقة</span>
+      </label>
+
+      <button id="startBtn" class="btn" disabled>ابدأ المسابقة</button>
+    </section>
+
+    <!-- شاشة المسابقة -->
+    <section id="quizScreen" class="card hidden">
+      <div class="logo-stage">
+        <div class="logo-float" style="width: 88px; height: 88px;">
+          <img src="logo.png" alt="شعار إدارة حسينية ثأر الله" />
+        </div>
+        <h1 style="font-size: 1.25rem;">أسئلة المسابقة</h1>
+      </div>
+
+      <form id="quizForm">
+        <div class="field">
+          <label class="lbl" for="participantName">الاسم الكامل للمشارك</label>
+          <input type="text" id="participantName" placeholder="اكتب اسمك الثلاثي" required />
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <button type="submit" class="btn">إرسال الإجابات وعرض النتيجة</button>
+      </form>
+
+      <div id="resultBox" class="result-box"></div>
+    </section>
+  </div>
+
+  <script>
+    // عدّل أو أضف الأسئلة هنا متى شئت
+    const QUESTIONS = [
+      {
+        q: "كم عدد الأئمة من نسل الإمام الحسن (عليه السلام) المذكورين في الرواية؟",
+        options: [
+          "أ. إمام واحد",
+          "ب. إمامان",
+          "ج. ثلاثة أئمة",
+          "د. أربعة أئمة: الحسن، السجاد، الباقر، الصادق (عليهم السلام)"
+        ],
+        answer: 3
+      },
+      {
+        q: "بماذا وعد معاوية جعدة إن قتلت الإمام الحسن (عليه السلام)؟",
+        options: [
+          "أ. بمال كثير",
+          "ب. بتنصيبها ملكة",
+          "ج. بمنحها إمارة الكوفة",
+          "د. بتزويجها من ابنه يزيد"
+        ],
+        answer: 3
+      },
+      {
+        q: "لماذا كان الإمام علي (عليه السلام) يخشى أن يُقتل الحسن والحسين (عليهما السلام) في المعارك؟",
+        options: [
+          "أ. حتى لا ينقطع نسل الرسول (صلى الله عليه وآله)",
+          "ب. حتى لا يضيع الإسلام",
+          "ج. حتى لا تخرج الخلافة من البيت النبوي"
+        ],
+        answer: 0
+      },
+      {
+        q: "أكمل قول الإمام الحسن (عليه السلام): «خير المال ...»",
+        options: [
+          "أ. ما كُسب بحلال",
+          "ب. ما وقيت به أهلك",
+          "ج. ما وقيت به نسلك",
+          "د. ما وقيت به عرضك"
+        ],
+        answer: 3
+      },
+      {
+        q: "كم عدد الذين بايعوا الإمام الحسن (عليه السلام)؟",
+        options: [
+          "أ. خمسون ألفاً",
+          "ب. عشرون ألفاً",
+          "ج. أربعون ألفاً"
+        ],
+        answer: 2
+      },
+      {
+        q: "هل جرى الصلح بين الإمام الحسن (عليه السلام) ومعاوية على انفراد أم أمام الناس؟",
+        options: [
+          "أ. جرى أمام العراقيين والشاميين",
+          "ب. جرى أمام الكوفيين",
+          "ج. جرى على انفراد"
+        ],
+        answer: 0
+      },
+      {
+        q: "لو لم يُقِم الإمام الحسن (عليه السلام) صلحاً مع معاوية وقرر خوض معركة معه، ما كانت النتيجة؟",
+        options: [
+          "أ. قتل الإمام (عليه السلام)",
+          "ب. حمل الإمام (عليه السلام) أسيراً إلى معاوية",
+          "ج. قتل أصحاب الإمام المخلصين",
+          "د. كل الإجابات صحيحة"
+        ],
+        answer: 3
+      },
+      {
+        q: "ما هي الدولة التي أسسها أحد أولاد الإمام الحسن (عليه السلام) بالمغرب العربي؟",
+        options: [
+          "أ. دولة الحسنيين",
+          "ب. دولة المغاربة"
+        ],
+        answer: 0
+      }
+    ];
+
+    const agreeCheckbox = document.getElementById("agreeCheckbox");
+    const startBtn = document.getElementById("startBtn");
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const quizForm = document.getElementById("quizForm");
+    const resultBox = document.getElementById("resultBox");
+
+    agreeCheckbox.addEventListener("change", () => {
+      startBtn.disabled = !agreeCheckbox.checked;
+    });
+
+    startBtn.addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    QUESTIONS.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      const title = document.createElement("p");
+      title.className = "q-title";
+      title.textContent = `${idx + 1}. ${item.q}`;
+      card.appendChild(title);
+
+      item.options.forEach((optText, optIdx) => {
+        const lbl = document.createElement("label");
+        lbl.className = "opt";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `q_${idx}`;
+        radio.value = optIdx;
+        radio.required = true;
+
+        const span = document.createElement("span");
+        span.textContent = optText;
+
+        lbl.appendChild(radio);
+        lbl.appendChild(span);
+        card.appendChild(lbl);
+      });
+
+      questionsContainer.appendChild(card);
+    });
+
+    quizForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("participantName").value.trim();
+      let score = 0;
+      let reviewHtml = "";
+
+      QUESTIONS.forEach((item, idx) => {
+        const chosen = quizForm.querySelector(`input[name="q_${idx}"]:checked`);
+        const chosenIdx = chosen ? Number(chosen.value) : -1;
+        const isCorrect = chosenIdx === item.answer;
+        if (isCorrect) score++;
+
+        reviewHtml += `
+          <div class="review-item">
+            <div><strong>${idx + 1}. ${item.q}</strong></div>
+            <div class="${isCorrect ? "ok" : "bad"}">
+              إجابتك: ${chosenIdx >= 0 ? item.options[chosenIdx] : "لم تُجب"}
+            </div>
+            ${!isCorrect ? `<div>الإجابة الصحيحة: <strong>${item.options[item.answer]}</strong></div>` : ""}
+          </div>
+        `;
+      });
+
+      resultBox.innerHTML = `
+        <h2 style="margin:0 0 6px;">نتيجة المتسابق: ${name}</h2>
+        <p style="margin:0 0 10px; font-size:1.1rem;">
+          درجتك: <strong>${score} من ${QUESTIONS.length}</strong>
+        </p>
+        ${reviewHtml}
+      `;
+      resultBox.style.display = "block";
+      resultBox.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
