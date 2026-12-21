@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة إلكترونية</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, #0b2239, #123c63);
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid #d4af37;
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 520px;
+      width: 100%;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .hidden { display: none; }
+    button {
+      background: linear-gradient(180deg, #2d74b3, #174978);
+      color: #fff;
+      border: 1px solid #d4af37;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    ul { text-align: right; line-height: 1.9; }
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشاشة الأولى: الترحيب -->
+  <div class="card" id="screen-start">
+    <h2>بسم الله الرحمن الرحيم</h2>
+    <h1>المسابقة الإلكترونية السنوية</h1>
+    <p>أهلاً بكم، اضغط للبدء والاطلاع على الشروط</p>
+    <button onclick="showScreen('screen-rules')">ابدأ المسابقة</button>
+  </div>
+
+  <!-- الشاشة الثانية: الشروط -->
+  <div class="card hidden" id="screen-rules">
+    <h2>الشروط</h2>
+    <ul>
+      <li>كتابة الاسم الرباعي واللقب، وتجنب الكنية.</li>
+      <li>كتابة رقم الهاتف للتواصل في حال الفوز.</li>
+      <li>المشاركة لمرة واحدة فقط.</li>
+    </ul>
+    <label style="display:block; margin: 15px 0;">
+      <input type="checkbox" id="agree" onchange="toggleNext()" />
+      أوافق على الشروط
+    </label>
+    <button id="btn-next" disabled onclick="showScreen('screen-form')">متابعة</button>
+    <br />
+    <button onclick="showScreen('screen-start')">رجوع</button>
+  </div>
+
+  <!-- الشاشة الثالثة: البيانات والأسئلة -->
+  <div class="card hidden" id="screen-form">
+    <h2>بيانات المشارك والسؤال</h2>
+    <form onsubmit="submitQuiz(event)">
+      <input type="text" placeholder="الاسم الرباعي واللقب" required />
+      <input type="tel" placeholder="رقم الهاتف" required />
+      <p style="text-align:right; margin-top:15px;"><b>السؤال الأول:</b> اكتب إجابتك هنا؟</p>
+      <input type="text" placeholder="اكتب الإجابة..." required />
+      <button type="submit">إرسال المشاركة</button>
+    </form>
+  </div>
+
+  <!-- شاشة النجاح -->
+  <div class="card hidden" id="screen-done">
+    <h2>تم استلام مشاركتك بنجاح</h2>
+    <p>شكراً لمشاركتك، بالتوفيق للجميع.</p>
+  </div>
+
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.card').forEach(el => el.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function toggleNext() {
+      document.getElementById('btn-next').disabled = !document.getElementById('agree').checked;
+    }
+    function submitQuiz(e) {
+      e.preventDefault();
+      showScreen('screen-done');
+    }
+  </script>
+</body>
+</html>
