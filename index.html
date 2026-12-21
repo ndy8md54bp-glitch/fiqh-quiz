@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مسابقة الإمام الجواد (عليه السلام) — إدارة حسينية ثأر الله</title>
+  <title>مسابقة الإمام الجواد (ع) الإلكترونية — حسينية ثأر الله</title>
   <style>
     :root {
       --bg: #F6F3EC;
@@ -12,6 +12,7 @@
       --muted: #5C6862;
       --accent: #1F6F54;
       --accent-dark: #15523D;
+      --navy: #1B3B6F;
       --gold: #C6A15B;
       --border: #E2DACB;
       --ok: #1B7A43;
@@ -26,26 +27,26 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.75;
-      padding: 24px 14px 48px;
+      padding: 20px 14px 48px;
     }
 
     .wrap {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: 0 10px 30px rgba(31, 42, 38, 0.06);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 12px 32px rgba(31, 42, 38, 0.07);
     }
 
     .logo-stage {
       display: flex;
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .logo-float {
@@ -58,7 +59,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 12px 24px rgba(198, 161, 91, 0.22);
+      box-shadow: 0 12px 24px rgba(198, 161, 91, 0.24);
       animation: floatLogo 3.6s ease-in-out infinite;
     }
 
@@ -74,40 +75,170 @@
       50% { transform: translateY(-7px); }
     }
 
+    .badge {
+      display: inline-block;
+      background: #EFE7D6;
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
     h1 {
-      margin: 6px 0 6px;
+      margin: 4px 0 6px;
       text-align: center;
       font-size: 1.65rem;
-      color: var(--ink);
+    }
+
+    h2.sec-title {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 1.28rem;
+      color: var(--navy);
     }
 
     .subtitle {
-      margin: 0 0 22px;
+      margin: 0 0 18px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.98rem;
     }
 
-    .terms-box {
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .date-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFDF9;
+      text-align: center;
+    }
+
+    .date-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .date-body {
+      padding: 14px 10px;
+    }
+
+    .date-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .prizes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 20px;
+      align-items: end;
+    }
+
+    .prize-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+      background: #FFFDF9;
+    }
+
+    .prize-box.first {
+      border-color: var(--gold);
+      background: #FCF7EA;
+      transform: translateY(-6px);
+    }
+
+    .prize-amount {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .rules-list {
+      display: grid;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .rule-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
       background: #F6F3EC;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      padding: 12px 14px;
     }
 
-    .terms-box ul {
-      margin: 8px 0 0;
-      padding-right: 20px;
+    .rule-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .source-box {
+      text-align: center;
+      background: #F6F3EC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin: 14px 0 18px;
+    }
+
+    .hadith-box {
+      background: #F6F3EC;
+      border: 1px dashed var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin: 14px 0 18px;
+    }
+
+    .hadith-quote {
+      background: #FFFDF9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 1.12rem;
+      margin-top: 12px;
     }
 
     .agree-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      margin-bottom: 18px;
+      background: #F6F3EC;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
     }
 
     .agree-row input {
@@ -117,17 +248,16 @@
     }
 
     .field {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     label.lbl {
       display: block;
       font-weight: 700;
       margin-bottom: 6px;
-      font-size: 0.96rem;
     }
 
-    input[type="text"] {
+    input[type="text"], input[type="tel"] {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -138,19 +268,35 @@
       font-family: inherit;
     }
 
-    .progress-wrap {
-      margin-bottom: 18px;
-    }
-
-    .progress-top {
+    .hud {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 12px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
       font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-      font-weight: 700;
     }
+
+    .dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #D8CFC0;
+    }
+
+    .dot.done { background: var(--accent); }
+    .dot.active { background: var(--gold); transform: scale(1.25); }
 
     .progress-bar {
       width: 100%;
@@ -158,25 +304,34 @@
       background: #EAE3D5;
       border-radius: 999px;
       overflow: hidden;
+      margin-bottom: 18px;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--accent), var(--gold));
-      transition: width 0.3s ease;
+      transition: width 0.25s ease;
     }
 
-    .q-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 0 0 14px;
+    .q-card {
+      background: #F6F3EC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .q-text {
+      font-size: 1.18rem;
+      font-weight: 800;
     }
 
     .opts {
       display: grid;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .opt {
@@ -188,19 +343,13 @@
       border-radius: 13px;
       background: #FFFDF9;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .opt:hover {
-      border-color: var(--gold);
-      background: #F9F5EC;
+      font-weight: 600;
     }
 
     .opt input[type="radio"] {
       width: 18px;
       height: 18px;
       accent-color: var(--accent);
-      flex-shrink: 0;
     }
 
     .nav-row {
@@ -220,11 +369,10 @@
       cursor: pointer;
       background: var(--accent);
       color: #FFFFFF;
-      transition: background 0.2s, opacity 0.2s;
-    }
-
-    .btn:hover:not(:disabled) {
-      background: var(--accent-dark);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn:disabled {
@@ -237,8 +385,9 @@
       color: var(--ink);
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background: #DDD2BC;
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
     }
 
     .msg-err {
@@ -255,7 +404,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .score-num {
@@ -275,56 +424,176 @@
     .ok { color: var(--ok); font-weight: 700; }
     .bad { color: var(--bad); font-weight: 700; }
     .hidden { display: none; }
+
+    @media (max-width: 560px) {
+      .prizes-grid { grid-template-columns: 1fr; }
+      .prize-box.first { transform: none; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- شاشة الترحيب والشروط -->
-    <section id="welcomeScreen" class="card">
+    <!-- 1. الغلاف -->
+    <section id="stepCover" class="card" style="text-align:center;">
       <div class="logo-stage">
         <div class="logo-float">
-          <img
-            src="https://ndy8md54bp-glitch.github.io/fiqh-quiz/IMG_8110.jpeg"
-            alt="شعار إدارة حسينية ثأر الله"
-          />
+          <img src="https://ndy8md54bp-glitch.github.io/fiqh-quiz/IMG_8110.jpeg" alt="شعار حسينية ثأر الله" />
+        </div>
+      </div>
+      <div class="subtitle" style="margin-bottom:6px;">بسم الله الرحمن الرحيم</div>
+      <h1>مسابقة الإمام الجواد (ع) الإلكترونية</h1>
+      <div class="badge">السنوية — حسينية ثأر الله</div>
+      <p class="subtitle">إدارة حسينية ثأر الله — مسابقة فقهية وتاريخية</p>
+      <button type="button" id="goInfoBtn" class="btn" style="width:100%;">ابدأ المسابقة</button>
+      <div class="subtitle" style="margin:12px 0 0; font-size:0.9rem;">النتائج تُحفظ تلقائياً في جدول الإدارة</div>
+    </section>
+
+    <!-- 2. المواعيد والجوائز والشروط -->
+    <section id="stepRules" class="card hidden">
+      <div class="logo-stage">
+        <div class="logo-float" style="width:96px; height:96px;">
+          <img src="https://ndy8md54bp-glitch.github.io/fiqh-quiz/IMG_8110.jpeg" alt="شعار حسينية ثأر الله" />
+        </div>
+      </div>
+      <h2 class="sec-title">مسابقة الإمام الجواد (ع) الإلكترونية السنوية</h2>
+      <div style="text-align:center; margin-bottom:14px;"><span class="badge">لعام 1448 هـ - 2026 م</span></div>
+
+      <div class="dates-grid">
+        <div class="date-card">
+          <div class="date-head">انطلاق المسابقة</div>
+          <div class="date-body">
+            <div class="date-num">10</div>
+            <div>رجب الأصب</div>
+            <small>1448 هـ</small>
+          </div>
+        </div>
+        <div class="date-card">
+          <div class="date-head">إعلان النتائج</div>
+          <div class="date-body">
+            <div class="date-num">15</div>
+            <div>شعبان المعظّم</div>
+            <small>1448 هـ</small>
+          </div>
         </div>
       </div>
 
-      <h1>مسابقة الإمام الجواد (عليه السلام)</h1>
-      <p class="subtitle">إدارة حسينية ثأر الله — مسابقة فقهية وتاريخية إلكترونية</p>
+      <p class="subtitle">
+        تنطلق المسابقة في العاشر من رجب الأصب، وتُعلَن النتائج في الخامس عشر من شعبان المعظّم لعام 1448 هـ.
+      </p>
 
-      <div class="terms-box">
-        <strong>الشروط والأحكام:</strong>
-        <ul>
-          <li>يُعرض كل سؤال في صفحة مستقلة، ويُرجى اختيار إجابة قبل الانتقال للسؤال التالي.</li>
-          <li>تُحتسب الدرجة تلقائياً فور إنهاء الاختبار.</li>
-          <li>يُرجى إدخال الاسم الكامل للمشارك بشكل صحيح.</li>
-        </ul>
+      <h2 class="sec-title">جوائز المسابقة (للفائزين الثلاثة الأوائل)</h2>
+      <div class="prizes-grid">
+        <div class="prize-box">
+          <div>الفائز الثاني</div>
+          <div class="prize-amount">150,000 د.ع</div>
+        </div>
+        <div class="prize-box first">
+          <div>الفائز الأول</div>
+          <div class="prize-amount">250,000 د.ع</div>
+        </div>
+        <div class="prize-box">
+          <div>الفائز الثالث</div>
+          <div class="prize-amount">100,000 د.ع</div>
+        </div>
+      </div>
+
+      <h2 class="sec-title">الشروط والأحكام (لكلا الجنسين)</h2>
+      <div class="rules-list">
+        <div class="rule-item"><span class="rule-num">1</span><span>يجب كتابة الاسم الرباعي واللقب، وتجنّب كتابة الكنية مثل (أبو علي، إلخ..).</span></div>
+        <div class="rule-item"><span class="rule-num">2</span><span>يجب كتابة رقم الهاتف لغرض التواصل في حال الفوز.</span></div>
+        <div class="rule-item"><span class="rule-num">3</span><span>المشاركة لمرة واحدة، وبخلافه تُهمل المشاركة.</span></div>
+        <div class="rule-item"><span class="rule-num">4</span><span>في حال فوز أكثر من شخص من نفس العائلة يُرشّح واحد فقط للقرعة.</span></div>
+        <div class="rule-item"><span class="rule-num">5</span><span>مصدر المسابقة: «موسوعة أهل البيت - حياة الإمام الجواد (ع) - باقر شريف القرشي».</span></div>
+        <div class="rule-item"><span class="rule-num">6</span><span>يجب الاعتماد على المصدر المذكور حصراً في الإجابة.</span></div>
       </div>
 
       <label class="agree-row">
         <input type="checkbox" id="agreeCheckbox" />
-        <span>أوافق على الشروط والأحكام وأرغب ببدء المسابقة</span>
+        <span>أوافق على الشروط والأحكام</span>
       </label>
 
-      <button id="startBtn" class="btn" style="width:100%" disabled>ابدأ المسابقة</button>
+      <div class="nav-row">
+        <button type="button" id="goSourceBtn" class="btn" style="flex:1;" disabled>متابعة</button>
+        <button type="button" class="btn btn-secondary" data-back="stepCover">رجوع</button>
+      </div>
     </section>
 
-    <!-- شاشة إدخال الاسم والأسئلة (سؤال واحد لكل صفحة) -->
-    <section id="quizScreen" class="card hidden">
+    <!-- 3. المصدر -->
+    <section id="stepSource" class="card hidden">
+      <h2 class="sec-title">مصدر المسابقة</h2>
+      <div class="source-box">
+        <div style="font-weight:800; font-size:1.1rem;">«موسوعة أهل البيت - حياة الإمام الجواد (ع)»</div>
+        <div class="subtitle" style="margin:6px 0 12px;">تأليف: باقر شريف القرشي — بإشراف حسينية ثأر الله</div>
+        <a class="btn btn-navy" href="https://t.me/Safoanquran255" target="_blank" rel="noopener">
+          فتح رابط المصدر على التليكرام
+        </a>
+      </div>
+      <div class="nav-row">
+        <button type="button" id="goHadithBtn" class="btn" style="flex:1;">متابعة</button>
+        <button type="button" class="btn btn-secondary" data-back="stepRules">رجوع</button>
+      </div>
+    </section>
+
+    <!-- 4. حديث الكافي -->
+    <section id="stepHadith" class="card hidden">
+      <h2 class="sec-title">الأعظم بركةً</h2>
+      <div class="hadith-box">
+        <div>
+          عَنْ مُحَمَّدِ بْنِ عَلِيٍّ، عَنْ أَبِي يَحْيَى الصَّنْعَانِيِّ، قَالَ: كُنْتُ عِنْدَ أَبِي الْحَسَنِ الرِّضَا عليه السلام، فَجِيءَ بِابْنِهِ أَبِي جَعْفَرٍ عليه السلام وَهُوَ صَغِيرٌ، فَقَالَ:
+        </div>
+        <div class="hadith-quote">
+          «هَذَا الْمَوْلُودُ الَّذِي لَمْ يُولَدْ مَوْلُودٌ أَعْظَمُ بَرَكَةً عَلَى شِيعَتِنَا مِنْهُ».
+        </div>
+        <div style="margin-top:12px;"><span class="badge">الكافي — ج1، ص321</span></div>
+      </div>
+      <div class="nav-row">
+        <button type="button" id="goParticipantBtn" class="btn" style="flex:1;">متابعة</button>
+        <button type="button" class="btn btn-secondary" data-back="stepSource">رجوع</button>
+      </div>
+    </section>
+
+    <!-- 5. بيانات المشترك -->
+    <section id="stepParticipant" class="card hidden">
+      <h2 class="sec-title">بيانات المشترك</h2>
+      <p class="subtitle">تُحفظ بياناتك في جدول نتائج حسينية ثأر الله</p>
+
       <div class="field">
-        <label class="lbl" for="participantName">الاسم الكامل للمشارك</label>
-        <input type="text" id="participantName" placeholder="اكتب اسمك الثلاثي أو الكامل" />
+        <label class="lbl" for="fullName">الاسم الرباعي واللقب *</label>
+        <input type="text" id="fullName" placeholder="اكتب اسمك الرباعي واللقب..." />
+      </div>
+      <div class="field">
+        <label class="lbl" for="address">العنوان الكامل *</label>
+        <input type="text" id="address" placeholder="اكتب عنوانك الكامل..." />
+      </div>
+      <div class="field">
+        <label class="lbl" for="birthDate">تاريخ الميلاد *</label>
+        <input type="text" id="birthDate" placeholder="يوم / شهر / سنة — مثال: 17/05/2000" />
+      </div>
+      <div class="field">
+        <label class="lbl" for="phone">رقم الهاتف *</label>
+        <input type="tel" id="phone" placeholder="07xxxxxxxxx" />
       </div>
 
-      <div class="progress-wrap">
-        <div class="progress-top">
-          <span id="questionCounter">السؤال 1 من 8</span>
-          <span id="answeredCounter">تمت الإجابة: 0 / 8</span>
+      <div id="infoError" class="msg-err"></div>
+      <div class="nav-row">
+        <button type="button" id="startQuizBtn" class="btn" style="flex:1;">ابدأ المسابقة</button>
+        <button type="button" class="btn btn-secondary" data-back="stepHadith">رجوع</button>
+      </div>
+    </section>
+
+    <!-- 6. الأسئلة (سؤال واحد لكل صفحة) -->
+    <section id="stepQuiz" class="card hidden">
+      <div class="hud">
+        <div>
+          <div id="hudName" style="font-weight:800;"></div>
+          <div id="hudPhone" style="opacity:0.85; font-size:0.85rem;"></div>
         </div>
-        <div class="progress-bar">
-          <div id="progressFill" class="progress-fill"></div>
-        </div>
+        <div id="questionCounter" style="font-weight:800;">السؤال 1 من 8</div>
+      </div>
+
+      <div id="dotsBox" class="dots"></div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
       </div>
 
       <div id="questionBox"></div>
@@ -337,132 +606,183 @@
       </div>
     </section>
 
-    <!-- شاشة النتيجة -->
-    <section id="resultScreen" class="card hidden">
+    <!-- 7. النتيجة -->
+    <section id="stepResult" class="card hidden">
       <div class="score-box">
-        <div id="resultName" style="font-weight:700; margin-bottom:6px;"></div>
+        <div id="resultName" style="font-weight:800; margin-bottom:6px;"></div>
         <div id="resultScore" class="score-num"></div>
-        <div id="resultSummary" style="color:var(--muted); margin-top:4px;"></div>
+        <div id="resultSummary" style="color:var(--muted); margin-top:6px;"></div>
+        <div id="sendStatus" style="margin-top:8px; font-weight:700;"></div>
       </div>
 
       <div id="reviewList"></div>
 
       <div class="nav-row" style="margin-top:18px;">
-        <button type="button" id="restartBtn" class="btn" style="width:100%">إعادة المحاولة</button>
+        <button type="button" id="restartBtn" class="btn" style="width:100%;">العودة للبداية</button>
       </div>
     </section>
   </div>
 
   <script>
+    // ضع رابط Web App الخاص بـ Google Apps Script هنا
+    const GOOGLE_SCRIPT_URL = "ضع_رابط_تطبيق_الويب_هنا";
+
+    // اجعلها true بعد انتهاء المسابقة لإظهار الإجابات الصحيحة في صفحة المراجعة
+    const SHOW_ANSWERS_AFTER_EVENT = false;
+
     const QUESTIONS = [
       {
-        q: "1. ما هو لقب الإمام الجواد (عليه السلام) الأشهر؟",
+        q: "من أهم المراكز الثقافية في عصر الإمام الجواد (ع) وتأتي في المرتبة الأولى:",
+        options: ["نينوى", "الكوفة", "بغداد", "يثرب"],
+        answer: 2
+      },
+      {
+        q: "ما هو لقب الإمام الجواد (عليه السلام) الأشهر؟",
         options: ["التقي", "الهادي", "الباقر", "الكاظم"],
         answer: 0
       },
       {
-        q: "2. كم كان عمر الإمام الجواد (عليه السلام) عند توليه الإمامة؟",
+        q: "كم كان عمر الإمام الجواد (عليه السلام) عند توليه الإمامة؟",
         options: ["خمس سنوات", "ثماني أو تسع سنوات", "خمس عشرة سنة", "عشرون سنة"],
         answer: 1
       },
       {
-        q: "3. أين دُفن الإمام الجواد (عليه السلام)؟",
+        q: "أين دُفن الإمام الجواد (عليه السلام)؟",
         options: ["النجف الأشرف", "كربلاء المقدسة", "الكاظمية في بغداد", "سامراء"],
         answer: 2
       },
       {
-        q: "4. من هي والدة الإمام الجواد (عليه السلام)؟",
+        q: "من هي والدة الإمام الجواد (عليه السلام)؟",
         options: ["نجمة خاتون", "سبيكة (الخيزران)", "أم فروة", "شهربانو"],
         answer: 1
       },
       {
-        q: "5. في أي سنة هجرية استُشهد الإمام الجواد (عليه السلام)؟",
+        q: "في أي سنة هجرية استُشهد الإمام الجواد (عليه السلام)؟",
         options: ["199 هـ", "205 هـ", "220 هـ", "235 هـ"],
         answer: 2
       },
       {
-        q: "6. ما حكم الوضوء بالماء المضاف (مثل ماء الورد)؟",
+        q: "ما حكم الوضوء بالماء المضاف (مثل ماء الورد)؟",
         options: ["صحيح مطلقاً", "باطل لا يصح به الوضوء", "صحيح في السفر فقط", "مستحب"],
         answer: 1
       },
       {
-        q: "7. ما حكم صلاة الجماعة في الفرائض اليومية؟",
+        q: "ما حكم صلاة الجماعة في الفرائض اليومية؟",
         options: ["واجبة عيناً", "مستحبة مؤكدة", "مكروهة", "واجبة كفاية"],
-        answer: 1
-      },
-      {
-        q: "8. من هو الإمام التاسع من أئمة أهل البيت (عليهم السلام)؟",
-        options: ["الإمام الرضا", "الإمام الجواد", "الإمام الهادي", "الإمام العسكري"],
         answer: 1
       }
     ];
 
-    const welcomeScreen = document.getElementById("welcomeScreen");
-    const quizScreen = document.getElementById("quizScreen");
-    const resultScreen = document.getElementById("resultScreen");
+    const steps = {
+      stepCover: document.getElementById("stepCover"),
+      stepRules: document.getElementById("stepRules"),
+      stepSource: document.getElementById("stepSource"),
+      stepHadith: document.getElementById("stepHadith"),
+      stepParticipant: document.getElementById("stepParticipant"),
+      stepQuiz: document.getElementById("stepQuiz"),
+      stepResult: document.getElementById("stepResult")
+    };
+
+    function showStep(id) {
+      Object.values(steps).forEach((el) => el.classList.add("hidden"));
+      steps[id].classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-back]").forEach((btn) => {
+      btn.addEventListener("click", () => showStep(btn.dataset.back));
+    });
 
     const agreeCheckbox = document.getElementById("agreeCheckbox");
-    const startBtn = document.getElementById("startBtn");
-    const participantName = document.getElementById("participantName");
+    const goSourceBtn = document.getElementById("goSourceBtn");
+    agreeCheckbox.addEventListener("change", () => {
+      goSourceBtn.disabled = !agreeCheckbox.checked;
+    });
 
-    const questionCounter = document.getElementById("questionCounter");
-    const answeredCounter = document.getElementById("answeredCounter");
-    const progressFill = document.getElementById("progressFill");
-    const questionBox = document.getElementById("questionBox");
-    const quizError = document.getElementById("quizError");
+    document.getElementById("goInfoBtn").addEventListener("click", () => showStep("stepRules"));
+    goSourceBtn.addEventListener("click", () => showStep("stepSource"));
+    document.getElementById("goHadithBtn").addEventListener("click", () => showStep("stepHadith"));
+    document.getElementById("goParticipantBtn").addEventListener("click", () => showStep("stepParticipant"));
 
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
-    const submitBtn = document.getElementById("submitBtn");
-    const restartBtn = document.getElementById("restartBtn");
+    const fullNameEl = document.getElementById("fullName");
+    const addressEl = document.getElementById("address");
+    const birthDateEl = document.getElementById("birthDate");
+    const phoneEl = document.getElementById("phone");
+    const infoErrorEl = document.getElementById("infoError");
 
     let currentIndex = 0;
     const answers = Array(QUESTIONS.length).fill(null);
 
-    agreeCheckbox.addEventListener("change", () => {
-      startBtn.disabled = !agreeCheckbox.checked;
-    });
+    const hudName = document.getElementById("hudName");
+    const hudPhone = document.getElementById("hudPhone");
+    const dotsBox = document.getElementById("dotsBox");
+    const questionCounter = document.getElementById("questionCounter");
+    const progressFill = document.getElementById("progressFill");
+    const questionBox = document.getElementById("questionBox");
+    const quizError = document.getElementById("quizError");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const submitBtn = document.getElementById("submitBtn");
 
-    startBtn.addEventListener("click", () => {
-      welcomeScreen.classList.add("hidden");
-      quizScreen.classList.remove("hidden");
+    document.getElementById("startQuizBtn").addEventListener("click", () => {
+      const name = fullNameEl.value.trim();
+      const address = addressEl.value.trim();
+      const birthDate = birthDateEl.value.trim();
+      const phone = phoneEl.value.trim();
+
+      if (!name || !address || !birthDate || !phone) {
+        infoErrorEl.textContent = "يرجى تعبئة جميع الحقول المطلوبة قبل بدء المسابقة.";
+        return;
+      }
+      infoErrorEl.textContent = "";
+      hudName.textContent = name;
+      hudPhone.textContent = phone;
       currentIndex = 0;
+      showStep("stepQuiz");
       renderQuestion();
     });
 
-    function updateProgress() {
-      const answeredCount = answers.filter((a) => a !== null).length;
-      questionCounter.textContent = `السؤال ${currentIndex + 1} من ${QUESTIONS.length}`;
-      answeredCounter.textContent = `تمت الإجابة: ${answeredCount} / ${QUESTIONS.length}`;
-      progressFill.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+    function renderDots() {
+      dotsBox.innerHTML = QUESTIONS.map((_, idx) => {
+        const cls = ["dot"];
+        if (answers[idx] !== null) cls.push("done");
+        if (idx === currentIndex) cls.push("active");
+        return `<span class="${cls.join(" ")}"></span>`;
+      }).join("");
     }
 
     function renderQuestion() {
       const item = QUESTIONS[currentIndex];
+      const letters = ["أ", "ب", "ج", "د"];
       quizError.textContent = "";
 
-      const optionsHtml = item.options
-        .map((opt, idx) => {
-          const checked = answers[currentIndex] === idx ? "checked" : "";
-          return `
-            <label class="opt">
-              <input type="radio" name="currentQ" value="${idx}" ${checked} />
-              <span>${opt}</span>
-            </label>
-          `;
-        })
-        .join("");
+      questionCounter.textContent = `السؤال ${currentIndex + 1} من ${QUESTIONS.length}`;
+      progressFill.style.width = `${((currentIndex + 1) / QUESTIONS.length) * 100}%`;
+      renderDots();
+
+      const optsHtml = item.options.map((opt, idx) => {
+        const checked = answers[currentIndex] === idx ? "checked" : "";
+        return `
+          <label class="opt">
+            <input type="radio" name="currentQ" value="${idx}" ${checked} />
+            <span>${letters[idx] || idx + 1} — ${opt}</span>
+          </label>
+        `;
+      }).join("");
 
       questionBox.innerHTML = `
-        <div class="q-title">${item.q}</div>
-        <div class="opts">${optionsHtml}</div>
+        <div class="q-card">
+          <div class="badge">السؤال ${currentIndex + 1}</div>
+          <div class="q-text">${item.q}</div>
+        </div>
+        <div class="opts">${optsHtml}</div>
       `;
 
       questionBox.querySelectorAll('input[name="currentQ"]').forEach((radio) => {
         radio.addEventListener("change", (e) => {
           answers[currentIndex] = Number(e.target.value);
           quizError.textContent = "";
-          updateProgress();
+          renderDots();
         });
       });
 
@@ -470,8 +790,6 @@
       const isLast = currentIndex === QUESTIONS.length - 1;
       nextBtn.classList.toggle("hidden", isLast);
       submitBtn.classList.toggle("hidden", !isLast);
-
-      updateProgress();
     }
 
     prevBtn.addEventListener("click", () => {
@@ -486,37 +804,45 @@
         quizError.textContent = "يرجى اختيار إجابة قبل الانتقال إلى السؤال التالي.";
         return;
       }
-      if (currentIndex < QUESTIONS.length - 1) {
-        currentIndex++;
-        renderQuestion();
-      }
+      currentIndex++;
+      renderQuestion();
     });
 
     submitBtn.addEventListener("click", () => {
-      const name = participantName.value.trim();
-      if (!name) {
-        quizError.textContent = "يرجى إدخال الاسم الكامل للمشارك قبل إرسال النتيجة.";
-        participantName.focus();
-        return;
-      }
-
-      const firstUnanswered = answers.findIndex((a) => a === null);
-      if (firstUnanswered !== -1) {
-        currentIndex = firstUnanswered;
+      const unanswered = answers.findIndex((a) => a === null);
+      if (unanswered !== -1) {
+        currentIndex = unanswered;
         renderQuestion();
         quizError.textContent = "يرجى الإجابة عن هذا السؤال قبل إرسال النتيجة.";
         return;
       }
 
+      const name = fullNameEl.value.trim();
+      const address = addressEl.value.trim();
+      const birthDate = birthDateEl.value.trim();
+      const phone = phoneEl.value.trim();
+
       let score = 0;
+      const details = [];
+
       const reviewHtml = QUESTIONS.map((item, idx) => {
         const chosen = answers[idx];
         const isCorrect = chosen === item.answer;
         if (isCorrect) score++;
+        details.push(`س${idx + 1}: ${item.options[chosen]} (${isCorrect ? "صح" : "خطأ"})`);
+
+        if (!SHOW_ANSWERS_AFTER_EVENT) {
+          return `
+            <div class="review-item">
+              <div style="font-weight:700;">${idx + 1}. ${item.q}</div>
+              <div>إجابتك: ${item.options[chosen]}</div>
+            </div>
+          `;
+        }
 
         return `
           <div class="review-item">
-            <div style="font-weight:700; margin-bottom:4px;">${item.q}</div>
+            <div style="font-weight:700;">${idx + 1}. ${item.q}</div>
             <div class="${isCorrect ? "ok" : "bad"}">
               إجابتك: ${item.options[chosen]} ${isCorrect ? "(صحيحة)" : "(خاطئة)"}
             </div>
@@ -525,23 +851,45 @@
         `;
       }).join("");
 
-      quizScreen.classList.add("hidden");
-      resultScreen.classList.remove("hidden");
+      const sendStatusEl = document.getElementById("sendStatus");
+      if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("ضع_رابط")) {
+        sendStatusEl.textContent = "جاري حفظ المشاركة في جدول النتائج...";
+        fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            name,
+            address,
+            birthDate,
+            phone,
+            score,
+            total: QUESTIONS.length,
+            details: details.join(" | ")
+          })
+        })
+          .then(() => { sendStatusEl.textContent = "تم إرسال وحفظ مشاركتك بنجاح."; })
+          .catch(() => { sendStatusEl.textContent = "تعذّر التأكد من الإرسال، راجع الإدارة."; });
+      } else {
+        sendStatusEl.textContent = "ملاحظة: أضف رابط Google Apps Script لحفظ النتائج في الجدول.";
+      }
 
       document.getElementById("resultName").textContent = `المشارك: ${name}`;
       document.getElementById("resultScore").textContent = `${score} / ${QUESTIONS.length}`;
-      document.getElementById("resultSummary").textContent =
-        score >= 6 ? "أحسنت! نتيجة مميزة." : "شكراً لمشاركتك، يمكنك مراجعة الإجابات أدناه.";
+      document.getElementById("resultSummary").textContent = SHOW_ANSWERS_AFTER_EVENT
+        ? "تم عرض مراجعة الإجابات الصحيحة."
+        : "ستُعلن الإجابات الصحيحة والنتائج النهائية بعد انتهاء المسابقة (15 شعبان المعظّم).";
       document.getElementById("reviewList").innerHTML = reviewHtml;
+
+      showStep("stepResult");
     });
 
-    restartBtn.addEventListener("click", () => {
+    document.getElementById("restartBtn").addEventListener("click", () => {
       for (let i = 0; i < answers.length; i++) answers[i] = null;
       currentIndex = 0;
       agreeCheckbox.checked = false;
-      startBtn.disabled = true;
-      resultScreen.classList.add("hidden");
-      welcomeScreen.classList.remove("hidden");
+      goSourceBtn.disabled = true;
+      showStep("stepCover");
     });
   </script>
 </body>
