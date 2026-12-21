@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>مسابقة الإمام الجواد (ع) الإلكترونية — حسينية ثأر الله</title>
+  <title>مسابقة فقه الحياة — حسينية ثأر الله</title>
   <style>
     :root {
       --bg: #F6F3EC;
@@ -207,6 +207,15 @@
       border-radius: 16px;
       padding: 18px;
       margin: 14px 0 18px;
+    }
+
+    .book-cover {
+      width: 210px;
+      max-width: 100%;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 22px rgba(31, 42, 38, 0.14);
+      margin-bottom: 14px;
     }
 
     .hadith-box {
@@ -441,9 +450,9 @@
         </div>
       </div>
       <div class="subtitle" style="margin-bottom:6px;">بسم الله الرحمن الرحيم</div>
-      <h1>مسابقة الإمام الجواد (ع) الإلكترونية</h1>
+      <h1>مسابقة فقه الحياة</h1>
       <div class="badge">السنوية — حسينية ثأر الله</div>
-      <p class="subtitle">إدارة حسينية ثأر الله — مسابقة فقهية وتاريخية</p>
+      <p class="subtitle">إدارة حسينية ثأر الله — مسابقة فقهية إلكترونية</p>
       <button type="button" id="goInfoBtn" class="btn" style="width:100%;">ابدأ المسابقة</button>
       <div class="subtitle" style="margin:12px 0 0; font-size:0.9rem;">النتائج تُحفظ تلقائياً في جدول الإدارة</div>
     </section>
@@ -455,7 +464,7 @@
           <img src="https://ndy8md54bp-glitch.github.io/fiqh-quiz/IMG_8110.jpeg" alt="شعار حسينية ثأر الله" />
         </div>
       </div>
-      <h2 class="sec-title">مسابقة الإمام الجواد (ع) الإلكترونية السنوية</h2>
+      <h2 class="sec-title">مسابقة فقه الحياة السنوية</h2>
       <div style="text-align:center; margin-bottom:14px;"><span class="badge">لعام 1448 هـ - 2026 م</span></div>
 
       <div class="dates-grid">
@@ -503,7 +512,7 @@
         <div class="rule-item"><span class="rule-num">2</span><span>يجب كتابة رقم الهاتف لغرض التواصل في حال الفوز.</span></div>
         <div class="rule-item"><span class="rule-num">3</span><span>المشاركة لمرة واحدة، وبخلافه تُهمل المشاركة.</span></div>
         <div class="rule-item"><span class="rule-num">4</span><span>في حال فوز أكثر من شخص من نفس العائلة يُرشّح واحد فقط للقرعة.</span></div>
-        <div class="rule-item"><span class="rule-num">5</span><span>مصدر المسابقة: «موسوعة أهل البيت - حياة الإمام الجواد (ع) - باقر شريف القرشي».</span></div>
+        <div class="rule-item"><span class="rule-num">5</span><span>مصدر المسابقة: «المسائل المنتخبة — العبادات والمعاملات» لآية الله العظمى السيد علي الحسيني السيستاني.</span></div>
         <div class="rule-item"><span class="rule-num">6</span><span>يجب الاعتماد على المصدر المذكور حصراً في الإجابة.</span></div>
       </div>
 
@@ -522,11 +531,19 @@
     <section id="stepSource" class="card hidden">
       <h2 class="sec-title">مصدر المسابقة</h2>
       <div class="source-box">
-        <div style="font-weight:800; font-size:1.1rem;">«موسوعة أهل البيت - حياة الإمام الجواد (ع)»</div>
-        <div class="subtitle" style="margin:6px 0 12px;">تأليف: باقر شريف القرشي — بإشراف حسينية ثأر الله</div>
-        <a class="btn btn-navy" href="https://t.me/Safoanquran255" target="_blank" rel="noopener">
-          فتح رابط المصدر على التليكرام
+        <img
+          src="https://ndy8md54bp-glitch.github.io/fiqh-quiz/book-cover.jpg"
+          alt="غلاف كتاب المسائل المنتخبة — العبادات والمعاملات"
+          class="book-cover"
+        />
+        <div style="font-weight:800; font-size:1.12rem;">«المسائل المنتخبة — العبادات والمعاملات»</div>
+        <div class="subtitle" style="margin:6px 0 12px;">فتاوى سماحة آية الله العظمى السيد علي الحسيني السيستاني — بإشراف حسينية ثأر الله</div>
+        <a class="btn btn-navy" href="https://t.me/alhussininuany" target="_blank" rel="noopener">
+          قناة حسينية ثأر الله على التليكرام
         </a>
+        <div style="margin-top:10px; font-weight:700; color:var(--navy); direction:ltr;">
+          t.me/alhussininuany
+        </div>
       </div>
       <div class="nav-row">
         <button type="button" id="goHadithBtn" class="btn" style="flex:1;">متابعة</button>
@@ -632,43 +649,43 @@
 
     const QUESTIONS = [
       {
-        q: "من أهم المراكز الثقافية في عصر الإمام الجواد (ع) وتأتي في المرتبة الأولى:",
-        options: ["نينوى", "الكوفة", "بغداد", "يثرب"],
-        answer: 2
-      },
-      {
-        q: "ما هو لقب الإمام الجواد (عليه السلام) الأشهر؟",
-        options: ["التقي", "الهادي", "الباقر", "الكاظم"],
-        answer: 0
-      },
-      {
-        q: "كم كان عمر الإمام الجواد (عليه السلام) عند توليه الإمامة؟",
-        options: ["خمس سنوات", "ثماني أو تسع سنوات", "خمس عشرة سنة", "عشرون سنة"],
-        answer: 1
-      },
-      {
-        q: "أين دُفن الإمام الجواد (عليه السلام)؟",
-        options: ["النجف الأشرف", "كربلاء المقدسة", "الكاظمية في بغداد", "سامراء"],
-        answer: 2
-      },
-      {
-        q: "من هي والدة الإمام الجواد (عليه السلام)؟",
-        options: ["نجمة خاتون", "سبيكة (الخيزران)", "أم فروة", "شهربانو"],
-        answer: 1
-      },
-      {
-        q: "في أي سنة هجرية استُشهد الإمام الجواد (عليه السلام)؟",
-        options: ["199 هـ", "205 هـ", "220 هـ", "235 هـ"],
-        answer: 2
-      },
-      {
-        q: "ما حكم الوضوء بالماء المضاف (مثل ماء الورد)؟",
+        q: "ما حكم الوضوء بالماء المضاف (مثل ماء الورد أو العصير)؟",
         options: ["صحيح مطلقاً", "باطل لا يصح به الوضوء", "صحيح في السفر فقط", "مستحب"],
         answer: 1
       },
       {
         q: "ما حكم صلاة الجماعة في الفرائض اليومية؟",
         options: ["واجبة عيناً", "مستحبة مؤكدة", "مكروهة", "واجبة كفاية"],
+        answer: 1
+      },
+      {
+        q: "ما حكم من نسي ركعة من الصلاة ولم يتذكر إلا بعد السلام وقبل المنافي؟",
+        options: ["تبطل الصلاة فوراً", "يأتي بالركعة ويتم صلاته ثم يسجد للسهو", "يكتفي بسجود السهو", "يعيد الصلاة من أولها"],
+        answer: 1
+      },
+      {
+        q: "هل يجوز صوم يوم الشك بنية شهر رمضان؟",
+        options: ["نعم يجوز", "لا يجوز بنية رمضان", "يجوز للمسافر فقط", "مستحب"],
+        answer: 1
+      },
+      {
+        q: "ما حكم الخمس في أرباح المكاسب؟",
+        options: ["مستحب", "واجب", "مكروه", "واجب على التجار فقط"],
+        answer: 1
+      },
+      {
+        q: "ما حكم التيمم عند تعذر استعمال الماء لمرض أو خوف ضرر؟",
+        options: ["باطل", "واجب بدلاً عن الوضوء أو الغسل", "مستحب", "يجوز في الفجر فقط"],
+        answer: 1
+      },
+      {
+        q: "هل يصح بيع المجهول غرراً؟",
+        options: ["صحيح مطلقاً", "باطل", "صحيح برضا الطرفين", "مكروه"],
+        answer: 1
+      },
+      {
+        q: "ما حكم إخراج زكاة الفطرة عن العيال الواجبي النفقة؟",
+        options: ["مستحبة", "واجبة", "مكروهة", "تسقط بالصوم"],
         answer: 1
       }
     ];
